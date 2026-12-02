@@ -66,8 +66,8 @@ M.comment = function()
 end
 
 M.env = function(name)
-  local x, y = table.unpack(vim.fn["vimtex#env#is_inside"](name))
-  return x ~= "0" and y ~= "0"
+  local pos = vim.fn["vimtex#env#is_inside"](name)
+  return pos[1] > 0 and pos[2] > 0
 end
 
 return M
