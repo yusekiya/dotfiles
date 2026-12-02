@@ -69,7 +69,7 @@ return {
             vim.api.nvim_buf_create_user_command(ev.buf, "NotebookKernelRestart", hard_restart, {
               desc = "Restart kernel (recreate bridge)",
             })
-            vim.keymap.set("n", "<leader>k0", hard_restart, { buffer = ev.buf, desc = "Kernel restart" })
+            vim.keymap.set("n", "<leader>k0", hard_restart, { buf = ev.buf, desc = "Kernel restart" })
           end)
         end,
       })

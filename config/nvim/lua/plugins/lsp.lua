@@ -22,8 +22,8 @@ return {
         callback = function(ev)
           -- Buffer local mappings
           -- See `:help vim.lsp.*` for documentation on any of the below functions
-          local opts = { buffer = ev.buf, silent = true }
-          local opts_nowait = { nowait = true, buffer = ev.buf, silent = true }
+          local opts = { buf = ev.buf, silent = true }
+          local opts_nowait = { nowait = true, buf = ev.buf, silent = true }
 
           -- keymaps
           -- show definition, references
