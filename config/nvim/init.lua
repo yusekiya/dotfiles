@@ -71,10 +71,10 @@ end
 
 -- cycle cursor position cyclically
 local zz_cycle_state = 0
-local zz_last_time = vim.loop.hrtime() / 1e6
+local zz_last_time = vim.uv.hrtime() / 1e6
 
 local function cycle_zz()
-  local current_time = vim.loop.hrtime() / 1e6 -- current time
+  local current_time = vim.uv.hrtime() / 1e6 -- current time
   local time_diff = current_time - zz_last_time
 
   -- reset state after 1000ms
