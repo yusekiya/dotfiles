@@ -78,7 +78,28 @@ return {
 
           -- show diagnostics for line
           opts.desc = "Show line diagnostics"
-          keymap.set("n", "<leader>d", vim.diagnostic.open_float, opts)
+          keymap.set("n", "<leader>d", function()
+            local src_buf = vim.api.nvim_get_current_buf()
+            local float_buf, float_win = vim.diagnostic.open_float()
+            if not float_win then
+              return
+            end
+            local function close()
+              if vim.api.nvim_win_is_valid(float_win) then
+                vim.api.nvim_win_close(float_win, true)
+              end
+            end
+            local esc_opts = { nowait = true, silent = true, desc = "Close diagnostics float" }
+            keymap.set("n", "<Esc>", close, vim.tbl_extend("force", esc_opts, { buf = src_buf }))
+            keymap.set("n", "<Esc>", close, vim.tbl_extend("force", esc_opts, { buf = float_buf }))
+            vim.api.nvim_create_autocmd("WinClosed", {
+              pattern = tostring(float_win),
+              once = true,
+              callback = function()
+                pcall(keymap.del, "n", "<Esc>", { buf = src_buf })
+              end,
+            })
+          end, opts)
 
           -- show documentation for what is under cursor
           opts.desc = "Show documentation for what is under cursor"
