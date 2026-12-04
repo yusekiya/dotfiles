@@ -26,6 +26,9 @@ return {
           highlights["LineNr"] = { fg = "#6A7282", bg = colors.none, bold = false }
           highlights["CursorLine"] = { bg = "#373737" }
           highlights["ColorColumn"] = { bg = "#353B49" }
+          -- Aurora green blended 27% into nord0
+          highlights["Visual"] = { bg = "#4E5955" }
+          highlights["VisualNOS"] = { bg = "#4E5955" }
           -- Border bar of the small popups (config.border) and of the other floats.
           -- Aurora purple: frost blues are taken by keywords, and red/yellow/green mean
           -- diagnostic severities.
