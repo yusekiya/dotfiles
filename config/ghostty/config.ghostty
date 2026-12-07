@@ -96,4 +96,4 @@ keybind = vim/catch_all=ignore
 # Global key bindings
 
 # Quick terminal
-keybind = global:cmd+backquote=toggle_quick_terminal
+keybind = global:cmd+shift+backquote=toggle_quick_terminal
