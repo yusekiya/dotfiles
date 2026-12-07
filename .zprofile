@@ -2,6 +2,8 @@
 (( $+functions[zcache_source] )) || source "${HOME}/.config/zsh/cache.zsh"
 (( $+functions[path_prioritize] )) || source "${HOME}/.config/zsh/path.zsh"
 
+export LANG=en_US.UTF-8
+
 # `brew shellenv` is a ~25ms fork on every login shell, and its output only
 # changes when brew itself is updated, so it is cached.
 if [ -d "/opt/homebrew" ] && [ "$ARCH" = arm64 ]; then
