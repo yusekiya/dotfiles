@@ -1,7 +1,7 @@
 ---
 name: nvim-plugin-audit
 description: lazy.nvim のプラグイン更新差分に悪意あるコードが含まれないかをセキュリティチェックする。`:Lazy update` 前の保留中の更新、または適用済みの更新（lazy-lock.json の git リビジョン基準）を対象にする。「プラグイン更新のセキュリティチェック」「Lazy の更新を確認して」「/nvim-plugin-audit」などで使う。
-argument-hint: [--installed-since REV] [プラグイン名...]
+argument-hint: "[--installed-since REV] [プラグイン名...]"
 ---
 
 # nvim-plugin-audit
