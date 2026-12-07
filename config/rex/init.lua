@@ -36,6 +36,13 @@ rex.bind("shift+cmd+h", "pane.focus", { direction = "left" })
 rex.bind("shift+cmd+l", "pane.focus", { direction = "right" })
 rex.bind("cmd+c", "pane.copy")
 
+-- key table vim -> Rex copy mode (the rest of the vim keys are Rex defaults)
+rex.bind("alt+v", "pane.copy_mode.enter")
+rex.bind("copy/shift+j", "pane.copy_mode.move", { to = "page_down" })
+rex.bind("copy/shift+k", "pane.copy_mode.move", { to = "page_up" })
+rex.bind("copy/shift+;", "client.palette.toggle")
+rex.bind("copy/i", "pane.copy_mode.exit")
+
 ---------------------------------------------------------------------------
 -- WezTerm (~/.config/wezterm/wezterm.lua), leader shift+space
 ---------------------------------------------------------------------------
