@@ -2,13 +2,17 @@
 -- Host-specific settings live in host.luau next to this file (not tracked by git).
 -- It returns a table with any of: monitorBarOverrides, monitorDwindleOverrides,
 -- monitorGapOverrides, monitorNiriOverrides, monitorOrientationOverrides, routing.
--- Missing file or keys fall back to {}. Edit host.luau directly: the Settings window
--- treats these as calculated values and would replace them with literals here.
+-- host.luau is REQUIRED and must return a table: on a host without specific settings,
+-- create it with just `return {}`. OmniWM loads required modules before evaluating
+-- this file, so a missing or empty host.luau fails the whole config and pcall cannot
+-- catch it. Keys missing from the table fall back to {}.
+-- Edit host.luau directly: the Settings window treats these as calculated values and
+-- would replace them with literals here.
 -- Call require from a Luau function in this file so that "./host" resolves relative to it.
-local hostOk, hostModule = pcall(function()
+local function loadHost(): any
     return require("./host")
-end)
-local host: any = if hostOk and type(hostModule) == "table" then hostModule else {}
+end
+local host: any = loadHost()
 
 local settings: OmniWMSettings = {
     appRules = {
