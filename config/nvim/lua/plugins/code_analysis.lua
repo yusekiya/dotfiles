@@ -50,7 +50,6 @@ return {
           "json",
           "markdown",
           "vim",
-          "tex",
         },
         callback = function()
           vim.treesitter.start()

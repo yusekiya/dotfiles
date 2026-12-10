@@ -2,7 +2,7 @@ return {
   {
     "lervag/vimtex",
     lazy = false,
-    tag = "v2.16",
+    commit = "42873e106035627818982e739faf124a660d84d8",
     init = function()
       if vim.fn.executable("zathura") == 1 and vim.fn.has("mac") == 0 then
         -- Disable zathura by default on mac because it required additional config to work
@@ -13,6 +13,14 @@ return {
       vim.g.vimtex_quickfix_enabled = 1
       vim.g.vimtex_quickfix_mode = 0
       vim.g.vimtex_toc_config = { split_pos = "vert rightbelow" }
+
+      vim.api.nvim_create_autocmd("User", {
+        pattern = "VimtexEventInitPost",
+        group = vim.api.nvim_create_augroup("vimtex_preview_autostart", { clear = true }),
+        callback = function()
+          vim.fn["vimtex#preview#enable"]()
+        end,
+      })
 
       vim.api.nvim_create_autocmd("User", {
         pattern = "VimtexEventTocCreated",
