@@ -12,13 +12,22 @@ local TEXT_NODES = {
   label_reference = true,
 }
 
+local function get_node_at_cursor()
+  local row = vim.api.nvim_win_get_cursor(0)[1] - 1
+  local parser = vim.treesitter.get_parser()
+  if parser then
+    parser:parse({ row, 0, row + 1, 0 })
+  end
+  return vim.treesitter.get_node({ ignore_injections = false })
+end
+
 local CODE_BLOCK_NODES = {    -- Add this to define code block node types
   fenced_code_block = true,
   indented_code_block = true, -- Optional: include indented code blocks as well if needed
 }
 
 function M.in_text(check_parent)
-  local node = vim.treesitter.get_node({ ignore_injections = false })
+  local node = get_node_at_cursor()
 
   -- Check for code blocks in any filetype
   local block_node = node
@@ -48,7 +57,7 @@ function M.in_text(check_parent)
 end
 
 function M.in_mathzone()
-  local node = vim.treesitter.get_node({ ignore_injections = false })
+  local node = get_node_at_cursor()
 
   while node do
     if TEXT_NODES[node:type()] then
