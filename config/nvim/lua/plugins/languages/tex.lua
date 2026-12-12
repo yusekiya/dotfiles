@@ -4,7 +4,11 @@ return {
     lazy = false,
     commit = "42873e106035627818982e739faf124a660d84d8",
     init = function()
-      if vim.fn.executable("zathura") == 1 and vim.fn.has("mac") == 0 then
+      if vim.fn.executable("rextexview") == 1 then
+        vim.g.vimtex_view_method = 'general'
+        vim.g.vimtex_view_general_viewer = 'rextexview'
+        vim.g.vimtex_view_general_options = 'forward --line @line --tex @tex @pdf'
+      elseif vim.fn.executable("zathura") == 1 and vim.fn.has("mac") == 0 then
         -- Disable zathura by default on mac because it required additional config to work
         vim.g.vimtex_view_method = "zathura"
       elseif vim.fn.executable("skimpdf") == 1 then

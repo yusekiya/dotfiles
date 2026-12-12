@@ -19,3 +19,6 @@ rex.bind("shift+down", "client.scroll.lines", { count = 1 })
 rex.bind("shift+pageup", "client.scroll.pages", { count = -0.5 })
 rex.bind("shift+pagedown", "client.scroll.pages", { count = 0.5 })
 
+rex.set("resume.trust.rextexview", {
+  command = { os.getenv("HOME") .. "/.cargo/bin/rextexview", "open", rex.match.under("~"), "--page", rex.match.id },
+})
