@@ -6,6 +6,14 @@ rex.bind("shift+cmd+h", "pane.focus", { direction = "left" })
 rex.bind("shift+cmd+l", "pane.focus", { direction = "right" })
 rex.bind("cmd+c", "pane.copy")
 
+-- Move the focused pane (pane.move); with no pane that way, moving across its
+-- parent split rotates that split instead (move_pane.lua).
+require("move_pane")
+rex.bind("shift+cmd+left", "move_pane", { direction = "left" })
+rex.bind("shift+cmd+right", "move_pane", { direction = "right" })
+rex.bind("shift+cmd+up", "move_pane", { direction = "up" })
+rex.bind("shift+cmd+down", "move_pane", { direction = "down" })
+
 -- key table vim -> Rex copy mode (the rest of the vim keys are Rex defaults)
 rex.bind("alt+v", "pane.copy_mode.enter")
 rex.bind("copy/shift+j", "pane.copy_mode.move", { to = "page_down" })
