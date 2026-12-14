@@ -34,39 +34,37 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = ","
 
 -- Sync clipboard between OS and Neovim.
--- Function to set OSC 52 clipboard
-local function set_osc52_clipboard()
+-- OSC 52 reaches the terminal client, whether nvim runs locally, in a remote
+-- Rex block, or over SSH. Where pbcopy exists, also copy there so that `p`
+-- (pbpaste) returns the local clipboard on the client, and the last yank on a
+-- remote macOS host. Elsewhere `p` pastes the unnamed register.
+do
+  local osc52 = require("vim.ui.clipboard.osc52")
+  local has_pb = vim.fn.executable("pbcopy") == 1 and vim.fn.executable("pbpaste") == 1
+
+  local function copy(reg)
+    local send = osc52.copy(reg)
+    return function(lines, regtype)
+      send(lines, regtype)
+      if has_pb then
+        vim.system({ "pbcopy" }, { stdin = table.concat(lines, "\n") })
+      end
+    end
+  end
+
   local function paste()
-    return {
-      vim.fn.split(vim.fn.getreg(""), "\n"),
-      vim.fn.getregtype(""),
-    }
+    if has_pb then
+      local out = vim.system({ "pbpaste" }):wait().stdout or ""
+      return vim.split(out, "\n", { plain = true })
+    end
+    return { vim.fn.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") }
   end
 
   vim.g.clipboard = {
-    name = "OSC 52",
-    copy = {
-      ["+"] = require("vim.ui.clipboard.osc52").copy("+"),
-      ["*"] = require("vim.ui.clipboard.osc52").copy("*"),
-    },
-    paste = {
-      ["+"] = paste,
-      ["*"] = paste,
-    },
+    name = "OSC 52 + pbcopy",
+    copy = { ["+"] = copy("+"), ["*"] = copy("*") },
+    paste = { ["+"] = paste, ["*"] = paste },
   }
-end
-
-local function is_running_on_wezterm_mux_server()
-  local wezexe = os.getenv("WEZTERM_EXECUTABLE")
-  if wezexe ~= nil then
-    return wezexe:find("wezterm-mux-server", 1, true) or nil
-  else
-    return nil
-  end
-end
-
-if os.getenv("SSH_CLIENT") ~= nil or os.getenv("SSH_TTY") ~= nil or is_running_on_wezterm_mux_server() ~= nil then
-  set_osc52_clipboard()
 end
 
 -- cycle cursor position cyclically
