@@ -39,6 +39,7 @@ return {
           -- config.border transparent, so set the bg of their windows too.
           highlights["BlinkCmpMenuBorder"] = { fg = colors.aurora.purple, bg = highlights["Pmenu"].bg }
           highlights["BlinkCmpDocBorder"] = { fg = colors.aurora.purple, bg = highlights["NormalFloat"].bg }
+          highlights["MCursor"] = { fg = colors.aurora.purple, bg = "#2E3440", reverse = true }
           highlights["LspInlayHint"] = { fg = "#8A7C75", italic = true }
           highlights["DiagnosticUnnecessary"] = { fg = "#8891A2", italic = true, undercurl = true, sp = "#8891A2" }
           highlights["NeoTreeDotfile"] = { fg = "#8891A2" }
