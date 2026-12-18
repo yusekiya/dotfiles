@@ -33,6 +33,10 @@ if (( $+commands[mise] )); then
     eval "$($commands[mise] activate zsh)"
 fi
 
+if (( $+commands[rex] )); then
+    zcache_completion _rex $commands[rex] -- rex completion zsh
+fi
+
 if (( $+commands[rg] )); then
     zcache_completion _rg $commands[rg] -- rg --generate complete-zsh
 fi
