@@ -33,3 +33,5 @@ jupyterlabapputilsextensionannouncements.json
 !.aider.conf.yml
 *.zwc
 .harper-dictionary.txt
+config/rex/init.lua
+config/rex/plugins/
