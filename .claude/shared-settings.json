@@ -204,5 +204,9 @@
         "static.crates.io"
       ]
     }
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline.sh"
   }
 }
