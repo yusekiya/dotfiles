@@ -283,6 +283,12 @@ def main():
     out_dir = Path(args.out or tempfile.mkdtemp(prefix="nvim-plugin-audit-"))
     (out_dir / "diffs").mkdir(parents=True, exist_ok=True)
     data = lazy_targets(args.fetch and not args.installed_since)
+    failed = [p for p in data["plugins"]
+              if p.get("fetch_error") and (not args.plugins or p["name"] in args.plugins)]
+    if failed:
+        lines = [f"- {p['name']}: " + p["fetch_error"].replace("\n", "\n    ")
+                 for p in sorted(failed, key=lambda p: p["name"].lower())]
+        sys.exit(f"git fetch failed for {len(failed)} plugin(s); no summary written:\n" + "\n".join(lines))
     lockfile = Path(data["lockfile"]).resolve()
     lock = json.loads(lockfile.read_text()) if lockfile.exists() else {}
     extra = []

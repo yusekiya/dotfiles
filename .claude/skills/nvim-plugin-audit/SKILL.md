@@ -33,6 +33,8 @@ lazy.nvim の更新差分をスクリプトで抽出・分類・機械検出し�
 
 スクリプトは headless の nvim でユーザー設定を読み込み、lazy.nvim 自身の `get_target` で更新先のコミットを求める（`version`/`tag`/`branch` 指定に従う）。出力は `summary.md` のパスである。
 
+`--fetch` で 1 つでも `git fetch` に失敗すると、失敗したプラグインと理由を stderr に出力して終了コード 1 で終わり、`summary.md` は作らない。この場合は「更新なし」と報告しない。`Operation not permitted` はサンドボックスが `~/.local/share/nvim/lazy` への書き込みを禁止しているためなので、サンドボックス外で再実行する。
+
 ユーザーが lazy.nvim の更新一覧を貼り付けていれば、summary のコミット一覧と一致するか照合する。不一致（貼り付けにないコミットが含まれている、など）は報告する。
 
 ### 2. summary.md を読む
