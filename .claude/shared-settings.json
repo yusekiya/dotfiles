@@ -186,19 +186,14 @@
     "autoAllowBashIfSandboxed": false,
     "excludedCommands": [
       "gh *",
-      "rtk gh *",
       "kubectl *",
       "rtk kubectl *",
       "git fetch origin",
       "git pull --ff-only",
-      "git push -u origin HEAD",
-      "rtk git fetch origin",
-      "rtk git pull --ff-only",
-      "rtk git push -u origin HEAD"
+      "git push -u origin HEAD"
     ],
     "filesystem": {
       "allowWrite": [
-        "~/Library/Application Support/rtk",
         "~/.local/share/rtk"
       ]
     },
