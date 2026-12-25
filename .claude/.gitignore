@@ -2,6 +2,8 @@
 !.gitignore
 !output-styles/
 !output-styles/direct-critique.md
+!rules/
+!rules/sandbox.md
 !keybindings.json
 !shared-settings.json
 !statusline.sh
