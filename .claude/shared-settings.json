@@ -173,6 +173,7 @@
       "Bash(rtk kubectl get -k *)",
       "Bash(rtk kubectl get * -k *)",
       "Bash(rtk kubectl get *--kustomize*)",
+      "Bash(git push *)",
       "Bash(dangerouslyDisableSandbox:true)"
     ]
   },
@@ -184,7 +185,10 @@
       "gh *",
       "rtk gh *",
       "kubectl *",
-      "rtk kubectl *"
+      "rtk kubectl *",
+      "git fetch origin",
+      "git pull --ff-only",
+      "git push -u origin HEAD"
     ],
     "filesystem": {
       "allowWrite": [

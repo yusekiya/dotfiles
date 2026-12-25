@@ -14,14 +14,22 @@ allowed-tools: Bash, Read, Grep
 1. `git status` で未コミットの変更がないことを確認する
 2. `git log --oneline main..HEAD` で PR に含まれるコミットを確認する
 3. `git diff main..HEAD --stat` で変更ファイルを確認する
-4. リモートブランチが最新か確認し、必要なら `git push -u origin <branch>` する
+4. リモートブランチが最新か確認し、必要なら `git push -u origin HEAD` する
 5. 全コミットの内容を分析して PR タイトルと本文を起草する
-6. `gh pr create` で PR を作成する
+6. 本文を一時ディレクトリのファイルに書き出す
+7. `gh pr create` で PR を作成する
+
+手順 4 の push と手順 7 の `gh` は、それぞれ単独の Bash 呼び出しで実行する。他のコマンドや `$(...)` と組み合わせると、サンドボックス内で動いて認証に失敗する。
 
 ## PR のフォーマット
 
 ```bash
-gh pr create --title "<タイトル>" --body "$(cat <<'EOF'
+gh pr create --title "<タイトル>" --body-file <本文ファイルの絶対パス>
+```
+
+本文ファイルの内容:
+
+```markdown
 ## Summary
 <箇条書きで変更内容を要約>
 
@@ -34,8 +42,6 @@ gh pr create --title "<タイトル>" --body "$(cat <<'EOF'
 Closes #<issue番号>
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
-EOF
-)"
 ```
 
 ### タイトルのルール
