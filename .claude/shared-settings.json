@@ -173,6 +173,8 @@
       "Bash(rtk kubectl get -k *)",
       "Bash(rtk kubectl get * -k *)",
       "Bash(rtk kubectl get *--kustomize*)",
+      "Bash(fnox *)",
+      "Bash(security *)",
       "Bash(git push *)",
       "Bash(dangerouslyDisableSandbox:true)"
     ]
