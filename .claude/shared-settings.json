@@ -176,6 +176,7 @@
       "Bash(fnox *)",
       "Bash(security *)",
       "Bash(git push *)",
+      "Bash(rtk git push *)",
       "Bash(dangerouslyDisableSandbox:true)"
     ]
   },
@@ -190,7 +191,10 @@
       "rtk kubectl *",
       "git fetch origin",
       "git pull --ff-only",
-      "git push -u origin HEAD"
+      "git push -u origin HEAD",
+      "rtk git fetch origin",
+      "rtk git pull --ff-only",
+      "rtk git push -u origin HEAD"
     ],
     "filesystem": {
       "allowWrite": [
