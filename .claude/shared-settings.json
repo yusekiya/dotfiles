@@ -216,6 +216,7 @@
       ]
     }
   },
+  "outputStyle": "Direct critique",
   "statusLine": {
     "type": "command",
     "command": "~/.claude/statusline.sh"
