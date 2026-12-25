@@ -61,13 +61,21 @@ merged="$(
   '
 )"
 
-if diff -q <(jq -S . <<<"$current") <(jq -S . <<<"$merged") >/dev/null; then
+# Compare regular files. The diff of macOS copies piped input to /tmp, ignoring
+# TMPDIR, and that fails in the Claude Code sandbox.
+tmp=
+work_dir="$(mktemp -d "${TMPDIR:-/tmp}/sync-settings.XXXXXX")"
+trap 'rm -rf "$work_dir"; [[ -z $tmp ]] || rm -f "$tmp"' EXIT
+jq -S . <<<"$current" >"$work_dir/current"
+jq -S . <<<"$merged" >"$work_dir/merged"
+
+if cmp -s "$work_dir/current" "$work_dir/merged"; then
   echo "settings.json is up to date"
   exit 0
 fi
 
 diff -u --label "settings.json (current)" --label "settings.json (merged)" \
-  <(jq -S . <<<"$current") <(jq -S . <<<"$merged") || true
+  "$work_dir/current" "$work_dir/merged" || true
 
 case $mode in
   check) exit 1 ;;
@@ -82,9 +90,7 @@ case $mode in
 esac
 
 tmp="$(mktemp "$settings.XXXXXX")"
-trap 'rm -f "$tmp"' EXIT
 chmod 600 "$tmp"
 printf '%s\n' "$merged" >"$tmp"
 mv "$tmp" "$settings"
-trap - EXIT
 echo "updated $settings"
