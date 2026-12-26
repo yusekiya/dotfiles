@@ -1,3 +1,6 @@
+# If not running interactively, don't do anything
+[[ ! -o interactive ]] && return
+
 # Prepare directory for local configuration
 local_zsh_dir=$HOME/.config/zsh.site
 if [ ! -d $local_zsh_dir ] || [ ! -f $local_zsh_dir/sync.zsh ] || [ ! -f $local_zsh_dir/defer.zsh ] || [ ! -f $local_zsh_dir/defer-after-compinit.zsh ]; then
